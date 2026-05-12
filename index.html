@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="img/s-logo-icon-design-vector.jpg">  
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="bootstrap-icons-1.11.3/bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-[#181C14] text-gray-100 font-sans min-h-screen">
+
+    <nav style="padding-right:0; margin-right:0;" class="flex fixed z-40 w-full bg-[#181C14] border-b border-[#697565]
+    md:border-none items-stretch">
+
+        <!-- Logo + desktop search -->
+        <div class="flex items-center py-5 pl-5 md:pl-10 lg:px-16 shrink-0">
+            <a href="#top" class=" font-black text-2xl md:text-4xl text-[#ECDFCC] tracking-wide">
+                Shyna
+            </a>
+        </div>
+
+        <!-- Desktop nav links -->
+        <div class="hidden lg:flex lg:space-x-5 xl:space-x-9 items-center py-5 pr-10 lg:pr-16 font-medium ml-auto 
+        shrink-0">
+            <div class="relative group">
+                <a href="#top" class="text-nowrap lg:text-md xl:text-lg">
+                    Home
+                    <span class="absolute bottom-0 left-0 h-[1px] w-0 bg-white transition-all duration-300 
+                    group-hover:w-full"></span>
+                </a>
+            </div>
+            <div class="relative group">
+                <a href="Projects.html" class="text-nowrap lg:text-md xl:text-lg">
+                    Projects
+                    <span class="absolute bottom-0 left-0 h-[1px] w-0 bg-white transition-all duration-300 
+                    group-hover:w-full"></span>
+                </a>
+            </div>
+            <div class="relative group">
+                <a href="#services" class="text-nowrap text-lg">
+                    Services
+                    <span class="absolute bottom-0 left-0 h-[1px] w-0 bg-white transition-all duration-300 
+                    group-hover:w-full"></span>
+                </a>
+            </div>
+            <div class="relative group">
+                <a href="#about-me" class="text-nowrap text-lg">
+                    About
+                    <span class="absolute bottom-0 left-0 h-[1px] w-0 bg-white transition-all duration-300 
+                    group-hover:w-full"></span>
+                </a>
+            </div>
+            <div>
+                <a href="mailto:adeshinaogbelade@gmail.com">
+                    <button class="rounded-2xl bg-[#ECDFCC] py-3 px-7 lg:px-6 text-[#181C14] text-lg text-nowrap
+                    transition-all duration-300 hover:scale-90 active:scale-90 hover:bg-[#ECDFCC]/90 slider-btn">
+                      <i class="bi bi-envelope-fill text-lg mr-1 text-[#181C14] animate-envelope"></i> Contact
+                    </button>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile/Tablet right side controls -->
+        <div class="flex lg:hidden items-stretch ml-auto">
+
+            <!-- Hamburger -->
+            <button id="hamburger-btn" class="px-5 flex flex-col justify-center gap-1.5 self-stretch">
+                <span class="block w-8 h-0.5 bg-white"></span>
+                <span class="block w-8 h-0.5 bg-white"></span>
+                <span class="block w-8 h-0.5 bg-white"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 z-50 bg-[#181C14] flex-col opacity-0 pointer-events-none 
+        overflow-hidden lg:hidden" style="display: none;">
+
+            <!-- Top bar -->
+            <div class="flex items-stretch border-b border-[#697565] md:border-none">
+                <div class="flex items-center pl-5 md:pl-10 py-5 shrink-0">
+                    <a onclick="handleNavClick('top')" class=" font-black text-2xl md:text-4xl text-[#ECDFCC] 
+                    tracking-wide">
+                      Shyna
+                    </a>
+                </div>
+                <div class="flex items-stretch flex-1 min-w-0">
+
+                    <!-- Close button -->
+                    <button id="close-menu" class="px-4 flex items-center justify-center self-stretch shrink-0 
+                    ml-auto">
+                        <i class="bi bi-x text-4xl text-white"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu links -->
+            <div class="flex flex-col px-5 md:px-10 mt-14 md:mt-20 mb-[120px] md:mb-[170px] gap-5 md:gap-9">
+                <a onclick="handleNavClick('top')" class="menu-item text-white text-2xl md:text-4xl font-semibold 
+                cursor-pointer">
+                    Home
+                </a>
+                <a href="Projects.html" class="menu-item text-white text-2xl md:text-4xl font-semibold 
+                cursor-pointer">
+                    Projects
+                </a>
+                <a onclick="handleNavClick('services')" class="menu-item text-white text-2xl md:text-4xl font-semibold 
+                cursor-pointer">
+                    Services
+                </a>
+                <a onclick="handleNavClick('about-me')" class="menu-item text-white text-2xl md:text-4xl font-semibold 
+                cursor-pointer">
+                    About
+                </a>
+                <div>
+                    <a href="mailto:adeshinaogbelade@gmail.com">
+                        <button class=" menu-item rounded-2xl bg-[#ECDFCC] py-3 px-7 lg:px-6 text-[#181C14] text-lg
+                        md:text-2xl text-nowrap transition-all duration-300 hover:scale-90 active:scale-90 
+                        hover:bg-[#ECDFCC]/90 font-bold slider-btn">
+                          <i class="bi bi-envelope-fill text-lg md:text-2xl mr-1 text-[#181C14] animate-envelope"></i> 
+                          Contact
+                        </button>
+                    </a>
+                </div>    
+            </div>
+
+            <!-- Bottom: socials + links -->
+            <div class="menu-item px-8 pb-10 md:pb-20 flex flex-col items-center gap-6">
+                <div class="flex gap-5">
+                    <a href="mailto:adeshinaogbelade@gmail.com">
+                        <i class="bi bi-envelope text-white text-xl md:text-2xl"></i>
+                    </a>
+                    <a href="https://wa.me/08113558336">
+                      <i class="bi bi-whatsapp text-white text-xl md:text-2xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/adeshina-ogbelade-92771a35b?">
+                      <i class="bi bi-linkedin text-white text-xl md:text-2xl"></i>
+                    </a>
+                    <a href="https://github.com/ShynaPelz">
+                      <i class="bi bi-github text-white text-xl md:text-2xl"></i>
+                    </a>
+                </div>
+                <div class="py-6 md:flex-row items-center text-center">
+                    <p class="text-gray-600 text-sm">
+                      © 2026 Shyna. All rights reserved.
+                    </p> <br>
+                    <p class="text-gray-600 text-sm -mt-4">
+                      Lagos, Nigeria. Open to opportunities
+                    </p>
+                </div>
+            </div>
+        </div>  
+    </nav>
+
+    <!-- Page loader -->
+    <section id="page-loader" style="position:fixed; inset:0; z-index:9999; background:white; overflow:hidden;">
+
+        <!-- Counter -->
+        <div id="counter-wrap" style="position:absolute; inset:0; display:flex; align-items:center; 
+        justify-content:center; z-index:2;">
+            <span id="loader-count" class="text-xl text-[#181C14] font-medium">
+                000
+            </span>
+        </div>
+
+        <!-- Color panels -->
+        <div style="position:absolute; inset:0; z-index:1;">
+            <div id="panel-1" style="position:absolute; top:0; right:0; height:100%; width:0%; background:#181c14; 
+            transition:width 0.6s ease-out, right 0.6s ease-out;"></div>
+            <div id="panel-2" style="position:absolute; top:0; right:0; height:100%; width:0%; background:#3C3D37; 
+            transition:width 0.6s ease-out, right 0.6s ease-out;"></div>
+            <div id="panel-3" style="position:absolute; top:0; right:0; height:100%; width:0%; background:#ECDFCC; 
+            transition:width 0.6s ease-out, right 0.6s ease-out;"></div>
+            <div id="panel-4" style="position:absolute; top:0; right:0; height:100%; width:0%; background:#222; 
+            transition:width 0.6s ease-out, right 0.6s ease-out;"></div>
+
+            <!-- text centered -->
+            <div style="position:absolute; inset:0; z-index:10; display:flex; align-items:center; 
+            justify-content:center; pointer-events:none;">
+                <div style="text-align:left;">
+                    <p id="text-meet" class="text-white text-4xl md:text-5xl xl:text-7xl font-bold opacity-0 
+                    transition-opacity duration-300 ease-in-out drop-shadow-md">
+                        Code
+                    </p>
+                    <p id="text-talk" class="text-white text-4xl md:text-5xl xl:text-7xl font-bold opacity-0 
+                    transition-opacity duration-300 ease-in-out [text-shadow:0_2px_10px_rgba(0,0,0,0.2)]">
+                        Craft
+                    </p>
+                    <p id="text-know" class="text-white text-4xl md:text-5xl xl:text-7xl font-bold opacity-0 
+                    transition-opacity duration-300 ease-in-out [text-shadow:0_2px_10px_rgba(0,0,0,0.2)]">
+                        Ship
+                    </p>
+                    <p id="text-thrive" class="text-white text-4xl md:text-5xl xl:text-7xl font-bold opacity-0 
+                    transition-opacity duration-300 ease-in-out [text-shadow:0_2px_10px_rgba(0,0,0,0.2)]">
+                        Launch
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secion 1: HERO Section -->
+    <section id="top" class="grid lg:grid-cols-2 bg-[#181C14] items-center mb-14 pt-36 md:pt-44 pb-20 px-5 md:px-10 
+    lg:px-16">
+        <div data-aos="zoom-in" class="pb-14">
+            <div class="flex items-center gap-2 pl-4 pr-12 py-3 rounded-full border border-[#ECDFCC]/50 bg-[#A8A8A8]/10 w-fit">
+                <div class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#a3e635] opacity-75">
+                    </span>
+                    <span class="relative inline-flex h-3 w-3 rounded-full bg-[#a3e635]"></span>
+                </div>
+                <span class="text-white text-xs ml-3 font-semibold tracking-widest cursor" id="typed"></span>
+            </div>
+            <h1 class="text-3xl md:text-5xl mt-7 font-semibold leading-tight">
+                A Frontend Developer.
+            </h1>
+            <h1 class="text-3xl md:text-5xl font-semibold leading-tight mb-4">
+                <span class="text-[#ECDFCC]">Code</span> is my <span class="text-[#ECDFCC]">tool</span>.<br>
+                Your <span class="text-[#ECDFCC]">vision</span> is my <span class="text-[#ECDFCC]"> blueprint</span>.
+            </h1>
+            <p class="text-white/75 md:text-lg mb-6">
+                I focus on crafting responsive, performant, and accessible interfaces that turn designs into 
+                pixel-perfect web experiences.        
+            </p>
+            <a href="mailto:adeshinaogbelade@gmail.com">
+                <button class="rounded-full bg-[#ECDFCC] flex items-center py-2 xl:py-3 px-24 lg:px-16 text-[#181C14] 
+                text-md text-nowrap transition-all duration-300 hover:scale-90 active:scale-90 hover:bg-[#ECDFCC]/90 
+                slider-btn font-semibold">
+                  <i class="bi bi-envelope-fill text-lg mr-2 text-[#181C14] animate-envelope"></i> Let's talk now
+                </button>
+            </a>
+        </div>
+
+        <div data-aos="zoom-in" class="mx-auto border border-[#ECDFCC] rounded-3xl">
+            <img src="img/IMG_1244.jpeg" alt="img" class=" md:w-96 md:h-[500px] rounded-3xl">
+        </div>
+    </section>
+
+    <!--Section 2: Quality Delivery  -->
+    <section data-aos="zoom-in" class="bg-[#3C3D37] pb-20 -mt-14 px-5 md:px-10 lg:px-16">
+        <div data-aos="fade-up" class="flex items-center text-3xl md:text-4xl leading-[45px] font-bold text-center justify-center pt-24 pb-20">
+          Delivering quality results for  startups, agencies, and growing businesses across the globe. 
+        </div>
+
+        <div  id="stats-section" class="grid md:grid-cols-2 lg:grid-cols-4 justify-center xl:px-32 gap-16">
+            <div class="text-lg text-center lg:border-r border-[#222] ">
+                <div class="text-5xl font-bold mb-3">
+                    <span id="count-exp">0</span>+
+                </div>
+                Years of Experience
+            </div>
+            <div class="text-lg text-center lg:border-r border-[#222]">
+                <div class="text-5xl font-bold mb-3">
+                    <span id="count-sat">0</span>%
+                </div>
+                Client Satisfaction
+            </div>
+            <div class="text-lg text-center lg:border-r border-[#222]">
+                <div class="text-5xl font-bold mb-3">
+                    <span id="count-delivery">0</span>%
+                </div>
+                On-Time Delivery
+            </div>
+            <div class="text-lg text-center">
+                <div class="text-5xl font-bold mb-3">
+                    <span id="count-projects">0</span>+
+                </div>
+                Projects Completed
+            </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="flex justify-center">
+            <a href="mailto:adeshinaogbelade@gmail.com">
+                <button class="rounded-full bg-[#ECDFCC] mt-16 py-4 px-9 lg:px-5 text-[#181C14] text-md text-nowrap
+                transition-all duration-300 hover:scale-90 active:scale-90 hover:bg-[#ECDFCC]/90 slider-btn font-semibold">
+                    <i class="bi bi-envelope-fill text-lg mr-2 text-[#181C14] animate-envelope"></i>  Let's talk now</i>
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- section 3: Services -->
+    <section id="services" class="bg-[#181C14] px-5 md:px-10 lg:px-16">
+        <h1 data-aos="fade-up" class="text-4xl text-center font-bold pt-20">
+          Services I Offer
+        </h1>
+      
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-14 gap-4">
+
+            <!-- Card 1: Frontend Development -->
+            <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="100" class="bg-[#333630] rounded-2xl p-8 
+            cursor-pointer">
+                <div class="text-[#ECDFCC] mb-4">
+                    <i class="bi bi-code text-3xl"></i>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-3">
+                    Frontend Development
+                </h3>
+                <p class="text-white/75 text-sm leading-relaxed font-light">
+                    I build responsive, user-friendly web experiences using HTML, CSS, JavaScript, Bootstrap, and 
+                    Tailwind.
+                </p>
+            </div>
+
+            <!-- Card 2: API Integration -->
+            <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="200" class="bg-[#333630] rounded-2xl p-8 
+            cursor-pointer">
+                <div class="text-[#ECDFCC] mb-4">
+                    <i class="bi bi-plug text-3xl"></i>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-3">
+                    API Integration
+                </h3>
+                <p class="text-white/75 text-sm leading-relaxed font-light">
+                    Connecting frontend applications to APIs to deliver dynamic, real-time experiences. Skilled in 
+                    handling data, state management, and seamless user interactions.
+                </p>
+            </div>
+
+            <!-- Card 3: Ui/UX Implementation -->
+            <div data-aos="fade-up" data-aos-duration="700" data-aos-delay="300" class="bg-[#333630] rounded-2xl p-8 
+            cursor-pointer">
+                <div class="text-[#ECDFCC] mb-4">
+                    <i class="bi bi-palette text-3xl"></i>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-3">
+                    UI/UX Implementation
+                </h3>
+                <p class="text-white/75 text-sm leading-relaxed font-light">
+                    Good design deserves great execution. I bridge the gap between design and development — turning 
+                    static mockups into living, breathing interfaces.
+                </p>
+            </div>
+
+            <!-- Card 4: Responsive Design -->
+            <div data-aos="fade-up" data-aos-duration="800" data-aos-delay="400" class="bg-[#333630] rounded-2xl p-8 
+            cursor-pointer">
+                <div class="text-[#ECDFCC] mb-4">
+                    <i class="bi bi-phone text-3xl"></i>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-3">
+                    Responsive Design
+                </h3>
+                <p class="text-white/75 text-sm leading-relaxed font-light">
+                    Creating mobile-first, responsive layouts that adapt seamlessly across devices and screen sizes.
+                </p>
+            </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="flex justify-center">
+            <a href="mailto:adeshinaogbelade@gmail.com">
+              <button class="rounded-full bg-[#ECDFCC] mt-16 py-3 px-9 lg:px-5 text-[#181C14] text-md text-nowrap
+              transition-all duration-300 hover:scale-90 active:scale-90 hover:bg-[#ECDFCC]/90 slider-btn font-semibold">
+                  <i class="bi bi-envelope-fill text-lg mr-2 text-[#181C14] animate-envelope"></i>  Let's talk now</i>
+              </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 4: PROJECTS -->
+    <section id="projects" class="bg-[#181C14] pt-20 px-5 md:px-10 lg:px-16">
+        <h1 data-aos="fade-up" class="font-bold text-5xl text-white pb-4 mb-14 text-center">
+          Projects
+        </h1>
+
+        <div class="grid lg:grid-cols-2 gap-14">
+
+            <!-- Card 1: Pickt Project -->
+            <div data-aos="fade-up" data-aos-duration="500" data-aos-delay="100"  class="bg-[#333630] rounded-xl 
+            md:rounded-2xl shadow-md overflow-hidden max-w-2xl mx-auto">
+      
+                <!-- Hero Preview -->
+                <div class="p-5 md:p-8 flex items-center gap-4">
+                    <div class="rounded-xl md:rounded-2xl overflow-hidden">
+                        <img src="img/Screenshot 2026-05-06 065524.png" alt="Pickt preview" class="w-full h-[200px] 
+                        md:h-[300px] object-cover">
+                    </div>
+                </div>
+
+                <div class="px-5 md:px-8">
+                    <h3 class="text-white text-start font-bold text-2xl my-2">
+                        Pickt
+                    </h3>
+                    <p class="text-white/75 text-sm text-start leading-relaxed">
+                        Pickt is a social platform that allows people from all walks of life to connect, share 
+                        information and get paid for their time.
+                    </p>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="px-5 pb-6 flex justify-center">
+                    <a href="https://pickt-tech.netlify.app/" target="_blank">
+                        <button class="flex items-center gap-2 bg-[#ECDFCC] hover:bg-[#ECDFCC]/90 text-[#181C14] 
+                        font-semibold text-sm py-2 px-[65px] mt-5 rounded-full transition-all duration-300 hover:scale-90
+                        active:scale-90 slider-btn">
+                            View project: Pickt
+                            <i class="bi bi-arrow-right-short text-2xl animate-arrow"></i>
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2: HexaShop Project -->
+            <div data-aos="fade-up" data-aos-duration="600" data-aos-delay="200" class="bg-[#333630] rounded-xl 
+            md:rounded-2xl shadow-md overflow-hidden max-w-2xl mx-auto">
+      
+                <!-- Hero Preview -->
+                <div class="p-5 md:p-8 flex items-center gap-4">
+                    <div class="rounded-xl md:rounded-2xl overflow-hidden">
+                        <img src="img/Screenshot 2026-05-06 081556.png" alt="Hexashop preview" class="w-full h-[200px] 
+                        md:h-[300px] object-cover">
+                    </div>
+                </div>
+
+                <div class="px-5 md:px-8">
+                    <h3 class="text-white text-start font-bold text-2xl my-2">
+                        HexaShop
+                    </h3>
+                    <p class="text-white/75 text-start text-sm leading-relaxed">
+                        HexaShop is an e-commerce platform that makes quality fashion 
+                        affordable for everyone, offering stylish and comfortable clothing for men, women, and kids. 
+                    </p>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="px-5 pb-6 flex justify-center">
+                    <a href="https://hexashopngg.netlify.app/" target="_blank">
+                        <button class="flex items-center gap-2 bg-[#ECDFCC] hover:bg-[#ECDFCC]/90 text-[#181C14] 
+                        font-semibold text-sm py-2 px-[47px] mt-5 rounded-full transition-all duration-300 hover:scale-90 
+                        active:scale-90 slider-btn">
+                            View project: HexaShop
+                            <i class="bi bi-arrow-right-short text-2xl animate-arrow"></i>
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3: FASTOP Project -->
+            <div data-aos="fade-up" data-aos-duration="700" data-aos-delay="300"  class="bg-[#333630] rounded-xl 
+            md:rounded-2xl shadow-md overflow-hidden max-w-2xl mx-auto">
+      
+                <!-- Hero Preview -->
+                <div class="p-5 md:p-8 flex items-center gap-4">
+                    <div class="rounded-xl md:rounded-2xl overflow-hidden">
+                        <img src="img/Screenshot 2026-05-06 102835.png" alt="Pickt preview" class="w-full h-[200px] 
+                        md:h-[300px] object-cover">
+                    </div>
+                </div>
+
+                <div class="px-5 md:px-8 text-center">
+                    <h3 class="text-white text-start font-bold text-2xl my-2">
+                        FASTOP
+                    </h3>
+                    <p class="text-white/75 text-start text-sm leading-relaxed">
+                        FASTOP is a Virtual Top-Up (VTU) platform designed to provide seamless and instant
+                        transactions for airtime, data, utility bill payments, and more.
+                    </p>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="px-5 pb-6 flex justify-center">
+                    <a href="https://fasttop-tech.netlify.app/" target="_blank">
+                        <button class="flex items-center gap-2 bg-[#ECDFCC] hover:bg-[#ECDFCC]/90 text-[#181C14] 
+                        font-semibold text-sm py-2 px-14 mt-5 rounded-full transition-all duration-300 hover:scale-90 
+                        active:scale-90 slider-btn">
+                            View project: FASTOP
+                            <i class="bi bi-arrow-right-short text-2xl animate-arrow"></i>
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 4: Smiles-Global-Travels Project -->
+            <div data-aos="fade-up" data-aos-duration="800" data-aos-delay="400" class="bg-[#3C3D37] rounded-xl 
+            md:rounded-2xl shadow-md overflow-hidden max-w-2xl mx-auto">
+      
+                <!-- Hero Preview -->
+                <div class="p-5 md:p-8 flex items-center gap-4">
+                    <div class="rounded-xl md:rounded-2xl overflow-hidden">
+                        <img src="img/Screenshot 2026-05-06 100938.png" alt="Pickt preview" class="w-full  h-[200px] 
+                        md:h-[300px] object-cover">
+                    </div>
+                </div>
+
+                <div class="px-5 md:px-8 text-center">
+                    <h3 class="text-white text-start font-bold text-2xl my-2">
+                        Smiles-Global-Travels
+                    </h3>
+                    <p class="text-white/75 text-start text-sm leading-relaxed">
+                        Smiles global travels is a booking platform where you book your flight and explore the world.
+                    </p>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="px-5 pb-6 flex justify-center">
+                    <a href="https://smilesglobal-travels.netlify.app/" target="_blank">
+                        <button class="flex items-center gap-2 bg-[#ECDFCC] hover:bg-[#ECDFCC]/90 text-[#181C14] 
+                        font-semibold text-sm py-2 px-8 mt-5 rounded-full transition-all duration-300 hover:scale-90 
+                        active:scale-90 slider-btn">
+                            View project: Smiles-Global..
+                            <i class="bi bi-arrow-right-short text-2xl animate-arrow"></i>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="px-5 py-16 flex justify-center">
+            <a href="Projects.html" target="_blank">
+                <button class="flex items-center gap-2 bg-[#ECDFCC] hover:bg-[#ECDFCC]/90 text-[#181C14] font-semibold 
+                text-sm py-3 px-9 mt-5 rounded-full transition-all duration-300 hover:scale-90 active:scale-90 slider-btn">
+                    View All Projects
+                    <i class="bi bi-arrow-right-short text-2xl animate-arrow"></i>
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 5: About -->
+    <section id="about-me" class="py-24 flex items-center justify-center px-5">
+        <div data-aos="zoom-in" class="bg-[#333630] rounded-3xl p-5 md:p-12 max-w-4xl w-full">
+          
+            <!-- Heading -->
+            <h1 class="text-white text-4xl md:text-6xl font-bold leading-tight mb-6">
+                A developer who solves Problems like a
+                <span class="text-white/75 italic">physicist.</span>
+            </h1>
+
+            <!-- Paragraph -->
+            <p class="text-white/75 text-lg md:text-lg leading-relaxed mb-6">
+                I'm Adeshina, a Physics graduate actively pursuing a career in Full Stack Development & mobile development, 
+                but currently specialised in Frontend Development.
+                <br class="block md:hidden"> With a solid analytical background and a genuine passion for building 
+                things that work, I have delivered
+                projects that reflect my dedication to clean code, great user experience, and solutions that solve real
+                problems. 
+            </p>
+            <p class="text-white/75 hidden md:block md:text-lg leading-relaxed"> 
+                Driven by a hunger for growth and a team-first approach, I am eager to bring my skills and
+                perspective to ambitious teams and projects that push boundaries and create lasting impact.
+            </p>
+
+            <!-- Button -->
+            <a href="mailto:adeshinaogbelade@gmail.com">
+                <button class="bg-[#ECDFCC] flex items-center text-[#181C14] font-bold text-sm px-8 mt-8 mb-7 md:mb-0 py-2 
+                rounded-full transition-all duration-300 hover:scale-90 active:scale-90 hover:bg-[#ECDFCC]/90 slider-btn">
+                    GET IN TOUCH 
+                    <i class="bi bi-arrow-right-short text-2xl animate-arrow"></i>
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 6: CONTACT -->
+    <section data-aos="zoom-in"  id="contact" class="bg-[#333630] border border-[#222] py-16 px-5 md:px-10 lg:px-16 gap-4">
+        <div>
+            <h2 class="text-3xl text-center font-bold text-gray-100 mb-1">
+                Ready to start your project?
+            </h2>
+            <p class="text-md text-white/75 text-center py-6">
+                Let's work together to bring your ideas to life. Get in touch today and let's discuss <br> how we can help 
+                you achieve your goals.
+            </p>
+        </div>
+        
+        <div class="flex justify-center">
+            <a href="mailto:adeshinaogbelade@gmail.com">
+                <button class="rounded-full bg-[#ECDFCC] py-3 px-12 lg:px-6 text-[#181C14] text-md text-nowrap 
+                font-semibold transition-all duration-300 hover:scale-90 active:scale-90 hover:bg-[#ECDFCC]/90 slider-btn">
+                    Get Started
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-white px-5 md:px-10 lg:px-16 pt-16">
+  
+        <!-- Top Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+
+            <!-- Brand -->
+            <div>
+                <h2 class="font-black text-2xl md:text-4xl text-[#ECDFCC] tracking-wide">
+                    Shyna
+                </h2>
+                <p class="text-white/75 text-sm pt-3 max-w-[280px]">
+                    Frontend Developer building responsive, user-friendly web experiences.
+                </p>
+            </div>
+
+            <!-- Navigate -->
+            <div>
+                <h3 class="text-gray-500 text-xs font-semibold tracking-widest uppercase mb-5">
+                  Navigate
+                </h3>
+                <ul class="space-y-3">
+                    <li>
+                        <a href="#top" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm">
+                            Home
+                        </a>  
+                    </li>
+                    <li>
+                        <a href="#about-me" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm">
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#projects" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm">
+                            Projects
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-200 text-sm">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div id="contact">
+                <h3 class="text-gray-500 text-xs font-semibold tracking-widest uppercase mb-5">
+                    Contact
+                </h3>
+                <ul class="space-y-4">
+
+                    <!-- Email -->
+                    <li>
+                        <a href="mailto:adeshinaogbelade@gmail.com" class="flex items-center gap-3 text-gray-300 
+                        hover:text-white transition-colors duration-200 text-sm">
+                            <i class="bi bi-envelope text-white text-md md:text-lg"></i>
+                            adeshinaogbelade@gmail.com
+                        </a>
+                    </li>
+
+                    <!-- WhatsApp -->
+                    <li>
+                        <a href="https://wa.me/08113558336" target="_blank" class="flex items-center gap-3 text-gray-300 
+                        hover:text-white transition-colors duration-200 text-sm">
+                            <i class="bi bi-whatsapp text-white text-md md:text-lg"></i>
+                            WhatsApp
+                        </a>
+                    </li>
+
+                    <!-- LinkedIn -->
+                    <li>
+                        <a href="https://www.linkedin.com/in/adeshina-ogbelade-92771a35b?" target="_blank" class="flex 
+                        items-center gap-3 text-gray-300 hover:text-white transition-colors duration-200 text-sm">
+                            <i class="bi bi-linkedin text-white text-md md:text-lg"></i>
+                            LinkedIn
+                        </a>
+                    </li>
+
+                    <!-- GitHub -->
+                    <li>
+                        <a href="https://github.com/ShynaPelz" target="_blank" class="flex items-center gap-3 
+                        text-gray-300 hover:text-white transition-colors duration-200 text-sm">
+                            <i class="bi bi-github text-white text-xl md:text-lg"></i>
+                            GitHub
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-800 py-6 md:flex-row items-center text-center">
+            <p class="text-gray-600 text-sm">
+                © 2026 Shyna. All rights reserved.
+            </p> <br>
+            <p class="text-gray-600 text-sm -mt-4">
+                Lagos, Nigeria. Open to opportunities
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Page Loader -->
+    <script>
+        (function() {
+            const loader      = document.getElementById('page-loader');
+            const counterWrap = document.getElementById('counter-wrap');
+            const counter     = document.getElementById('loader-count');
+            const panel1      = document.getElementById('panel-1');
+            const panel2      = document.getElementById('panel-2');
+            const panel3      = document.getElementById('panel-3');
+            const panel4      = document.getElementById('panel-4');
+            const textMeet    = document.getElementById('text-meet');
+            const textTalk    = document.getElementById('text-talk');
+            const textKnow    = document.getElementById('text-know');
+            const textThrive  = document.getElementById('text-thrive');
+
+            const steps = [
+            { value: 47,  delay: 120 },
+            { value: 83,  delay: 150 },
+            { value: 100, delay: 120 },
+            ];
+            let i = 0;
+
+            function nextStep() {
+            if (i >= steps.length) {
+                counterWrap.style.transition = 'opacity 0.2s ease';
+                counterWrap.style.opacity = '0';
+                setTimeout(startPanels, 250);
+                return;
+            }
+            counter.innerHTML = steps[i].value + '<span style="font-size:0.9rem;">%</span>';
+            setTimeout(nextStep, steps[i].delay);
+            i++;
+            }
+            setTimeout(nextStep, 50);
+
+            function startPanels() {
+            counterWrap.style.display = 'none';
+
+            setTimeout(function() {
+                panel1.style.transition = 'width 0.5s ease-out';
+                panel1.style.width = '100%';
+                panel1.style.right = '0%';
+                textMeet.style.opacity = '1';
+
+                setTimeout(function() {
+                panel1.style.transition = 'width 0.5s ease-out, right 0.5s ease-out';
+                panel1.style.width = '25%';
+                panel1.style.right = '75%';
+
+                panel2.style.transition = 'width 0.5s ease-out';
+                panel2.style.width = '75%';
+                panel2.style.right = '0%';
+                textTalk.style.opacity = '1';
+
+                setTimeout(function() {
+                    panel2.style.transition = 'width 0.5s ease-out, right 0.5s ease-out';
+                    panel2.style.width = '25%';
+                    panel2.style.right = '50%';
+
+                    panel3.style.transition = 'width 0.5s ease-out';
+                    panel3.style.width = '50%';
+                    panel3.style.right = '0%';
+                    textKnow.style.opacity = '1';
+
+                    setTimeout(function() {
+                    panel3.style.transition = 'width 0.5s ease-out, right 0.5s ease-out';
+                    panel3.style.width = '25%';
+                    panel3.style.right = '25%';
+
+                    panel4.style.transition = 'width 0.5s ease-out';
+                    panel4.style.width = '25%';
+                    panel4.style.right = '0%';
+                    textThrive.style.opacity = '1';
+
+                    setTimeout(function() {
+                        textMeet.style.transition   = 'opacity 0.2s ease, transform 0.4s ease';
+                        textTalk.style.transition   = 'opacity 0.2s ease, transform 0.4s ease';
+                        textKnow.style.transition   = 'opacity 0.2s ease, transform 0.4s ease';
+                        textThrive.style.transition = 'opacity 0.2s ease, transform 0.4s ease';
+
+                        setTimeout(function() { textMeet.style.opacity   = '0'; textMeet.style.transform   = 'translateY(-20px)'; }, 0);
+                        setTimeout(function() { textTalk.style.opacity   = '0'; textTalk.style.transform   = 'translateY(-20px)'; }, 150);
+                        setTimeout(function() { textKnow.style.opacity   = '0'; textKnow.style.transform   = 'translateY(-20px)'; }, 300);
+                        setTimeout(function() { textThrive.style.opacity = '0'; textThrive.style.transform = 'translateY(-20px)'; }, 450);
+
+                        setTimeout(function() {
+                        loader.style.transition = 'opacity 0.5s ease';
+                        loader.style.opacity = '0';
+
+                        setTimeout(function() {
+                            loader.style.display = 'none';
+
+                            // Init AOS first
+                            AOS.init({
+                            duration: 1000,
+                            once: true,
+                            disableMutationObserver: false,
+                            });
+
+                            // Give AOS a tick to register all elements, then refresh
+                            setTimeout(function() {
+                            AOS.refresh();
+                            }, 100);
+
+                        }, 500);
+                        }, 800);
+
+                    }, 800);
+                    }, 550);
+                }, 550);
+                }, 550);
+            }, 100);
+            }
+        })();
+    </script>
+
+    <!-- Menu Button -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const hamburger  = document.getElementById('hamburger-btn');
+          const mobileMenu = document.getElementById('mobile-menu');
+          const closeBtn   = document.getElementById('close-menu');
+
+          if (!hamburger || !mobileMenu) return;
+
+          const menuItems = mobileMenu.querySelectorAll('.menu-item');
+
+          function closeMenu() {
+            hamburger.classList.remove('active');
+            menuItems.forEach(el => el.classList.remove('animate'));
+            mobileMenu.style.opacity       = '0';
+            mobileMenu.style.pointerEvents = 'none';
+            document.body.style.overflow   = '';
+            setTimeout(() => {
+              mobileMenu.style.display = 'none';
+            }, 300);
+          }
+
+          // OPEN
+          hamburger.addEventListener('click', function () {
+            hamburger.classList.add('active');
+            menuItems.forEach(el => el.classList.remove('animate'));
+            mobileMenu.style.display       = 'flex';
+            mobileMenu.style.opacity       = '0';
+            mobileMenu.style.pointerEvents = 'none';
+            document.body.style.overflow   = 'hidden';
+
+            setTimeout(() => {
+              mobileMenu.style.opacity       = '1';
+              mobileMenu.style.pointerEvents = 'all';
+            }, 10);
+
+            menuItems.forEach((el, index) => {
+              setTimeout(() => el.classList.add('animate'), 300 + index * 200);
+            });
+          });
+
+          // CLOSE button
+          closeBtn.addEventListener('click', closeMenu);
+
+          // CLOSE on nav link click + smooth scroll
+          window.handleNavClick = function (id) {
+            closeMenu();
+            setTimeout(() => {
+              const target = document.getElementById(id);
+              if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }, 320);
+          };
+
+          // CLOSE when resizing to desktop
+          window.addEventListener('resize', function () {
+            if (window.innerWidth >= 1024) closeMenu();
+          });
+        });
+    </script>
+
+    <!-- button touch effect -->
+    <script>
+        document.querySelectorAll('.slider-btn').forEach(btn => {
+        btn.addEventListener('touchstart', () => {
+            btn.style.transform = 'scale(0.92)';
+            btn.style.transition = 'transform 0.1s ease';
+        }, { passive: true });
+
+        btn.addEventListener('touchend', () => {
+            btn.style.transform = 'scale(1)';
+        }, { passive: true });
+
+        btn.addEventListener('touchcancel', () => {
+            btn.style.transform = 'scale(1)';
+        }, { passive: true });
+        });
+    </script>
+
+    <!-- Badge typewriter -->
+    <script>
+        // --- Badge typewriter (loops forever) ---
+        const badgeText       = "AVAILABLE FOR WORK";
+        const badgeEl         = document.getElementById("typed");
+        const typeSpeed       = 80;
+        const eraseSpeed      = 45;
+        const pauseAfterType  = 1400;
+        const pauseAfterErase = 500;
+    
+        let i = 0;
+        let erasing = false;
+    
+        function tickBadge() {
+          if (!erasing) {
+            badgeEl.textContent = badgeText.slice(0, i + 1);
+            i++;
+            if (i === badgeText.length) {
+              erasing = true;
+              setTimeout(tickBadge, pauseAfterType);
+              return;
+            }
+            setTimeout(tickBadge, typeSpeed);
+          } else {
+            badgeEl.textContent = badgeText.slice(0, i - 1);
+            i--;
+            if (i === 0) {
+              erasing = false;
+              setTimeout(tickBadge, pauseAfterErase);
+              return;
+            }
+            setTimeout(tickBadge, eraseSpeed);
+          }
+        }
+    
+        tickBadge();
+    </script>
+
+    <!-- Number Counters -->
+    <script>
+        // --- Number counters ---
+        const duration = 2000;
+
+        const counters = [
+          { id: "count-exp",      target: 2   },
+          { id: "count-sat",      target: 100 },
+          { id: "count-delivery", target: 98  },
+          { id: "count-projects", target: 10  },
+        ];
+
+        function startCounters() {
+          counters.forEach(({ id, target }) => {
+            const el = document.getElementById(id);
+            const interval = duration / target;
+            let current = 0;
+            const timer = setInterval(() => {
+              current++;
+              el.textContent = current;
+              if (current === target) clearInterval(timer);
+            }, interval);
+          });
+        }
+
+        const section = document.getElementById("stats-section");
+
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            startCounters();
+            observer.disconnect(); // run once only
+          }
+        }, { threshold: 0.3 });
+
+        observer.observe(section);
+    </script>
+</body>
+</html>
